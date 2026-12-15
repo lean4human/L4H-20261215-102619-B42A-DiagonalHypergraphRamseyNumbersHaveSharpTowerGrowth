@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "40c8b87dba5ea55f2d638baa34921aa8259d2fb91c219da3179ab25865db222c",
-      "source": {
-        "revision": "8bdc5ad7ece23e13c86039828739df7269b4a3d4",
-        "path": "README.md",
-        "sha256": "0a58c2569f2b037ab147df4f05dec8f7ebcac90d9540bd950fd2fb2eefb7d2d4",
-        "authors": [
-          "Paul Erdős",
-          "András Hajnal",
-          "Richard Rado"
-        ],
-        "locator": "Section 16, printed page 140, the conjecture following 16.4 and its generalization in equation (1). The tower notation and known upper estimate appear in 16.3 on printed page 139 and at the top of page 140.",
-        "prior_credit": "Erdős, Hajnal and Rado state the lower-bound conjecture in 1965. Their 16.3 credits Erdős and Rado (1952) for the matching-height upper estimate. The modern iterated-logarithm statement appears in Bloom’s index and the referenced Formal Conjectures declaration."
-      },
       "reading": {
         "en": {
           "statement": "Let $R_r(n)$ be the least integer $m$ such that every coloring of the $r$-element subsets of an $m$-element set with two colors contains an $n$-element subset whose $r$-element subsets all have the same color. Prove that\n$$\\log^{\\circ(r-1)} R_r(n)=\\Theta_r(n)\\qquad(n\\to\\infty).$$\nHere $\\log^{\\circ k}$ is the $k$-fold iterate of the natural logarithm. Equivalently, for each $r$ there exist real constants $a_r,b_r>0$ and a threshold $N_r\\in\\mathbb{N}$ such that\n$$a_r n\\le \\log^{\\circ(r-1)} R_r(n)\\le b_r n\\quad\\text{for every integer }n\\ge N_r.$$",
@@ -37,7 +23,45 @@
           "title": "Erdős–Hajnal–Rado 对角超图 Ramsey 数的幂塔增长猜想",
           "value": "此命题判定二色对角超图 Ramsey 数的已知幂塔高度能否在塔顶为线性尺度时达到。形式化用最小值定义 Ramsey 数，并明确常数和最终阈值如何依赖于均匀度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r=3 时有两层指数，冻结题面从此阶开始。n≤r 时 R_r(n)=n，空边情形和唯一边情形均由定义覆盖。最终阈值可使 r−1 次对数的每个中间值为正。",
+        "correspondence": {
+          "conclusion": "下界为 E_{r−1}(c_r n) ≤ R_r(n)，上界为 R_r(n) ≤ E_{r−1}(k_r n)。取 r−1 次对数给出冻结稿及 Lean 所需的两个最终线性比较。",
+          "correspondence": "对 R_r(n) 取 r−1 次以二为底的对数可精确去掉指数层。固定迭代次数，改用自然对数相当于乘以 ln 2 并加上有界误差。正的线性系数与最终阈值可吸收该变化。",
+          "definitions": "令 E_k(x) 为从 x 起连续施加 k 次二的实指数所得的值。印刷第 140 页的 r 个因子包含参数在内，因此两处塔都为 E_{r−1}。原文 g(b,r) 对应题面 R_r(n)，其中 b 等于 n。",
+          "hypotheses": "固定自然数 r 至少为三，两种颜色共用同一个自然数目标 n。对每个 r，两个正常数及最终阈值可以依赖 r。关于 n 的结论在该阈值以后成立。",
+          "reviewer": "site-review-w8lB1G0iV7wdgrWmT1yeUlKCclzHd47XYaoexI3EUzQ",
+          "scope": "评审覆盖本地原刊转录、页图、提交引文和两个冻结文件。原刊的参考文献 [3] 确认其对 1952 年文章的归属。Bloom 和 Formal Conjectures 的出处定位取自请求引文。双边表述的数学对应依据本地原刊推导，Lean 部分采用静态语义审查，中英公式均通过 KaTeX 0.19.1 严格渲染。",
+          "source_statement": "EHR65.txt 第 16 节定义 g(b,r)，16.3 写明指数结合方式并引用文献 [3]。EHR65-p140.png 页首给出简化上界，16.4 后的三均匀特例和式（1）给出猜想下界。"
+        },
+        "dependencies": "原文 3.1 和第 16 节提供分划关系与有限最小值。16.3 和第 140 页提供已知上界。数学对应使用有限 Ramsey 定理、对数单调性、换底及自然数 atTop 上的范数比较。",
+        "domains": "底集用有限类型 Fin m 表示，顶点集和边用 Finset 表示，颜色为 Bool，大小 n、m、r 为自然数。Ramsey 数转成实数后取迭代自然对数。",
+        "evidence": {
+          "audit_sha256": "a42cc8fa0ebd7bc789d473427c7d641528a8e20e99acd9e299e329805ec4a68e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1159656759b05c9e68b20a638d01c0a7254b4299ac401a865ffdab3b6c269199"
+        },
+        "nonvacuity": "有限 Ramsey 定理保证取下确界的自然数集合非空。任何合格 m 至少为 n，因此 R_r(n) 随 n 趋于无穷。每个固定 r 都有非空且无界的 n 尾部。",
+        "preparer": "site-publication-8bdc5ad7ece23e13c86039828739df7269b4a3d4",
+        "reviewer": "site-review-w8lB1G0iV7wdgrWmT1yeUlKCclzHd47XYaoexI3EUzQ",
+        "source_sha256": "0a58c2569f2b037ab147df4f05dec8f7ebcac90d9540bd950fd2fb2eefb7d2d4",
+        "target_digest": "40c8b87dba5ea55f2d638baa34921aa8259d2fb91c219da3179ab25865db222c"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Hajnal",
+          "Richard Rado"
+        ],
+        "locator": "Section 16, printed page 140, the conjecture following 16.4 and its generalization in equation (1). The tower notation and known upper estimate appear in 16.3 on printed page 139 and at the top of page 140.",
+        "path": "README.md",
+        "prior_credit": "Erdős, Hajnal and Rado state the lower-bound conjecture in 1965. Their 16.3 credits Erdős and Rado (1952) for the matching-height upper estimate. The modern iterated-logarithm statement appears in Bloom’s index and the referenced Formal Conjectures declaration.",
+        "revision": "8bdc5ad7ece23e13c86039828739df7269b4a3d4",
+        "sha256": "0a58c2569f2b037ab147df4f05dec8f7ebcac90d9540bd950fd2fb2eefb7d2d4"
+      },
+      "state": "ready",
+      "target_digest": "40c8b87dba5ea55f2d638baa34921aa8259d2fb91c219da3179ab25865db222c"
     }
   }
 }
