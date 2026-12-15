@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m 小于 n 时，底集无法提供基数为 n 的见证。n 等于零时，空底集和空见证都允许。",
+      "clause": "ramsey-minimum",
+      "conclusion": "自然数的非空候选集合有最小元素。此处下确界取出该元素，给出稿件定义的 Ramsey 数。",
+      "definitions": "Fin m 表示 m 元底集。sInf 作用于由有限二染色齐次性筛选出的自然数集合。",
+      "dependencies": "取最小值需要自然数的良序与有限 Ramsey 定理。见证的基数由 Finset.card 表达。",
+      "hypotheses": "有限 Ramsey 定理保证每个固定 r 和 n 对应的候选集合非空。自然数的下界为零。",
+      "nonvacuity": "对任意有限 r 和 n，有限 Ramsey 定理提供至少一个合格 m。所有合格 m 都至少为 n。",
+      "quantifiers": "先固定 r，再对每个自然数 n 取所有符合有限二染色条件的候选 m。",
+      "scope_and_credit": "该定义对应冻结稿的现代记号 R_r(n)，用来表达原刊第 140 页的对角函数 g(b,r)，其中 n 对应 b。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m 小于 r 时，真正的 r 元子集族为空，此时仍然存在取常值的总染色函数。",
+      "clause": "two-colors",
+      "conclusion": "扩张和限制给出同一染色要求。Lean 量化覆盖原稿所说的每一种二色 r 元子集染色。",
+      "definitions": "Bool 有两种取值。函数定义在全部有限子集上，使用颜色的地方有边基数等于 r 的限制。",
+      "dependencies": "依赖 Finset 表示底集的子集、Finset.card 判定边大小，以及 Bool 的两个构造子。",
+      "hypotheses": "任一有限底集 r 元子集染色均可补全到全部有限子集，例如给其他大小的子集统一选 false。",
+      "nonvacuity": "常值染色总能定义。存在 r 元子集时，其任意 Bool 赋值也都包含在量化范围内。",
+      "quantifiers": "对每个 Bool 值染色函数都要求存在一个齐次顶点集，颜色和顶点集都可随函数而变。",
+      "scope_and_credit": "这是冻结稿对 Erdős、Hajnal 和 Rado 原刊二色对角 Ramsey 模型的有限集合编码。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 小于 r 时边族为空。n 等于 r 时只有顶点集本身这一条边，此时两种情形的最小 m 都是 n。",
+      "clause": "homogeneous-set",
+      "conclusion": "存在一个 n 元齐次子集，且其中任意一对 r 元边都取得该见证颜色。",
+      "definitions": "vertices.card = n 给出精确大小。edge ⊆ vertices 和 edge.card = r 筛出正确的边。",
+      "dependencies": "差别由有限集包含关系、集合基数和同一个 Bool 值的等式表达，颜色从固定染色函数取出。",
+      "hypotheses": "共同颜色的断言适用于属于所选顶点集且基数恰为 r 的边。两个可选颜色共用同一顶点数 n。",
+      "nonvacuity": "当 n 大于 r 时，任一见证顶点集含多条 r 元边，一个共同颜色真正限制全部这些边。",
+      "quantifiers": "固定染色后，先存在大小为 n 的顶点集，再存在一种共同颜色，随后遍历它包含的每条 r 元边。",
+      "scope_and_credit": "这对应中英文稿所述单色子集。原刊 g(b,r) 的对角参数只有一个共同目标大小 b。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 3 在断言范围内并给出两次对数。r = 0、1、2 位于蕴含式的前提范围之外。",
+      "clause": "natural-parameters",
+      "conclusion": "每个允许的均匀度有自己的最终线性估计，因此比较常数与阈值可以依赖于 r。",
+      "definitions": "r 是均匀度和边基数，n 是目标顶点数，m 是候选底集大小。实数转换用于对数和渐近比较。",
+      "dependencies": "Lean 使用自然数比较与减法、自然数的 atTop 滤子和到实数的标准强制转换。",
+      "hypotheses": "r 至少为三，n 和 m 非负且取整数。两个颜色都要求同一个 n 元齐次顶点集大小。",
+      "nonvacuity": "r = 3 满足前提。对每个固定 r，有限阈值以上都有无穷多个自然数目标大小可检验。",
+      "quantifiers": "先对自然数 r 普遍量化并施加下限，随后在这个固定 r 下令自然数 n 沿 atTop 趋于无穷。",
+      "scope_and_credit": "原刊页首以固定 r 至少为三描述该增长问题，随后给出三元情形和式（1）的一般情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零步返回原输入，一步得到单个自然对数，r = 3 时结果为对 Ramsey 数连续取两次对数。",
+      "clause": "iterated-real-logarithm",
+      "conclusion": "令 k 为 r−1 即得稿件的自然对数迭代。旧稿 Function.iterate 所表达的复合次序对同一函数逐次应用产生相同值。",
+      "definitions": "第零项是 ramsey n 的实数像，后继项对前一项取 Real.log。对 k 作归纳即得 k 次函数复合。",
+      "dependencies": "逐阶对应使用 Nat.rec 的零步和后继等式、实数转换以及 Real.log 作为自然对数。",
+      "hypotheses": "3 ≤ r 保证自然数 r−1 不发生截断影响。比较所需的对数正域可在足够大的自然数 n 上取得。",
+      "nonvacuity": "由 R_r(n) ≥ n 和正域对数单调且无界，固定有限层数的所有中间量最终都为正并趋向无穷。",
+      "quantifiers": "对每个已固定的 r 和自然数 n，按自然数层数 k 从零迭代到 r−1，递归的值域始终是实数。",
+      "scope_and_credit": "冻结稿注明现代写法见 Bloom 的索引及所引 Formal Conjectures 声明。原刊第 140 页式（1）以幂塔表达同一尺度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "小 n 时 Lean 的实对数具有全定义值，最终比较允许取更大阈值，保留经典正域内的题意。",
+      "clause": "asymptotic-comparison",
+      "conclusion": "绝对值在该尾段上等于原值。反向大 O 的正上界常数取倒数即可得到正下界系数。",
+      "definitions": "IsTheta 表达两个方向的 IsBigO。实值函数的范数为绝对值，比较基准是自然数 n 的实数像。",
+      "dependencies": "使用 Mathlib 的 IsTheta 双向渐近比较和自然数 atTop 的最终性，以及实数范数的绝对值解释。",
+      "hypotheses": "R_r(n) ≥ n，固定有限次对数在自然数尾段上为正。n 的实数像也在同一尾段为正。",
+      "nonvacuity": "最终性在自然数滤子上对应一个无穷尾段。正下界常数与大 n 保证结论要求真实的线性增长。",
+      "quantifiers": "对每个固定 r，两个大 O 比较各取常数和最终区间。取阈值最大值后，两侧对所有更大的 n 同时成立。",
+      "scope_and_credit": "冻结稿把 16.3 已知上界与 16.4 后猜测的下界合成同阶陈述，未知成分来自第 140 页式（1）。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 3 的 r−1 为二，恢复二的二的线性次幂。不同起始阈值可取最大值，初始有限段不改变同阶关系。",
+      "clause": "eventual-witnesses-and-tower",
+      "conclusion": "重复取二进制对数把幂塔边界化为线性边界，再换为自然对数保持同阶。反向换底并逐次取幂恢复同层数的塔界。",
+      "definitions": "原刊的 r 个因子包含 r−1 次以二为底取幂和最顶端的线性参数。对每个固定的正整数 k，输入趋于无穷时，k 次自然对数等于 ln 2 乘 k 次二进制对数加有界误差。",
+      "dependencies": "正域上的对数与指数互逆且单调。换底关系的一步是 ln x 等于 ln 2 乘 log₂ x，固定层数的有界误差由对后继步骤取对数归纳得到。",
+      "hypotheses": "取足够大的 n 保证对数输入在正域。r 固定使层数固定，原刊上下界的正系数仅依赖于 r。",
+      "nonvacuity": "下界使用严格正系数，随 n 趋于无穷而增长。r = 3 时它对应塔顶参数随 n 线性增长的双指数下界。",
+      "quantifiers": "对每个 r 分别存在正实数 a_r、b_r 和自然数 N_r。三项见证先于尾段上对 n 的普遍量化。",
+      "scope_and_credit": "下界归于 Erdős、Hajnal 和 Rado 在 1965 年印刷第 140 页的猜想。已知上界见该页页首，冻结稿归于 Erdős 和 Rado 在 1952 年的工作。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37124379eb990f9589ff1b83e34b901e24e81252534847a196d34a334a097098",
+  "repository": "lean4human/L4H-20261215-102619-B42A-DiagonalHypergraphRamseyNumbersHaveSharpTowerGrowth",
+  "reviewer_operation": "site-review-vbf2pi0NIaZr-6Je-KXVgyAJrYj53FjFDjNtS-7TQXg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 140 页页首的已知上界和 16.4 后的式（1）下界各自含 r−1 个底数 2 及一个与目标大小 b 成正比的塔顶参数。页面先明确写出 r = 3 的双指数，校准了计数。冻结稿用 n 对应 b，用 R_r(n) 对应 g(b,r)，保留固定 r 至少为 3、二色、对角和最终线性尺度。对两侧取固定次数的对数并反向逐次取幂可互推最终比较与幂塔上下界。第 140 页的 16.4 和 Lemma 6 提供历史背景。新旧目标逐字节比较所得的唯一替换是迭代项，递归基项和后继步逐阶对应实对数复合。",
+  "source_digest": "71c4b5be20806e078c06e54102e9c88aa038be485ae0bf7d689d059567ea1852",
+  "target_id": "proposition"
+}
