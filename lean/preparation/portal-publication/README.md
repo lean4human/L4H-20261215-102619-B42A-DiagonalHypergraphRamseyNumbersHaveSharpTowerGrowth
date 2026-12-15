@@ -31,7 +31,7 @@ Location: Section 16, printed page 140, the conjecture following 16.4 and its ge
 
 Erdős, Hajnal and Rado state the lower-bound conjecture in 1965. Their 16.3 credits Erdős and Rado (1952) for the matching-height upper estimate. The modern iterated-logarithm statement appears in Bloom’s index and the referenced Formal Conjectures declaration.
 
-Previous manuscript commit: `142dcb75b5f87c71f4c1d141347ee22fa3910a1d`
+Previous manuscript commit: `8bdc5ad7ece23e13c86039828739df7269b4a3d4`
 
 ## 中文题名
 

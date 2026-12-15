@@ -8,6 +8,6 @@ def wishpool_target_prop : Prop := (
         ∃ c : Bool, ∀ edge : Finset (Fin m),
           edge ⊆ vertices → edge.card = r → color edge = c}
   Asymptotics.IsTheta (Filter.atTop : Filter ℕ)
-    (fun n : ℕ => Function.iterate Real.log (r - 1) (ramsey n : ℝ))
+    (fun n : ℕ => Nat.rec (motive := fun _ => ℝ) (ramsey n : ℝ) (fun _ x => Real.log x) (r - 1))
     (fun n : ℕ => (n : ℝ))
 )
