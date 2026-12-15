@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r=3 是第一个适用阶数，恰需两次对数。原文 16.1 和 16.2 讨论的 r=2 图情形在冻结量词之外。",
+      "clause": "uniformity-and-domain",
+      "conclusion": "每个 r 都有自己的正上下界常数和阈值，冻结稿和 Lean 都允许这些量随 r 而变。",
+      "definitions": "r 是每条边的顶点数，n 是同色集合的目标顶点数。atTop 是自然数滤子，最终成立对应某个阈值以后的每个自然数。",
+      "dependencies": "原刊第 16 节把两目标取相同值，第 140 页从三均匀猜想推广。冻结稿的自然数域与 Lean 的 ℕ 和 atTop 对应。",
+      "hypotheses": "选择任意固定 r≥3，并让 n 取充分大的自然数。两个颜色共用同一 n，保持原文的对角特化。",
+      "nonvacuity": "r=3 满足蕴含式前件。对每个固定 r，任意自然数阈值之后都还有无界多个自然数 n。",
+      "quantifiers": "Lean 对所有自然数 r 作全称量化，并在假设 3 ≤ r 后取命题。n 的最终量化发生在固定 r 之后。",
+      "scope_and_credit": "三均匀起点和一般阶的猜想范围来自 Erdős、Hajnal 和 Rado。自然数滤子是现代陈述的表述工具。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m<n 时顶点数条件失败。n<r 时边条件自动成立，n=r 时只有一条边，故 n≤r 时 R_r(n)=n。",
+      "clause": "diagonal-ramsey-minimum",
+      "conclusion": "edge ⊆ vertices 与 edge.card = r 共同筛出且覆盖所需的全部 r 元边。Bool 的一个取值对应所选同色类。",
+      "definitions": "原刊 g(b,r)=f(b,b,r) 对应 n=b 时的 R_r(n)。Fin m 给出标准 m 元集合，Lean 用自然数 sInf 对满足分划性质的 m 取最小值。",
+      "dependencies": "原刊 3.1 给出 r 元子集的分划关系，第 16 节取有限最小值。Lean 表述用 Finset 的子集关系、基数与 Bool。",
+      "hypotheses": "任意 m 元集合可通过双射替换为 Fin m。任意 r 元子集的二染色可用任意默认色延拓到所有有限子集。",
+      "nonvacuity": "原刊第 16 节据有限 Ramsey 定理保证有合格有限 m，所以 sInf 表示真实最小值。n≥r 时所选顶点集有边可核查。",
+      "quantifiers": "固定 r、n 和候选 m 后，全称量化染色，再存在量化恰有 n 个顶点的集合和一种颜色，最后全称核对其中的 r 元边。",
+      "scope_and_credit": "有限 Ramsey 数的存在来自有限 Ramsey 定理，原刊用 g 表示二色对角特化。冻结目标沿用这一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r=3 时对两层底二塔取两次自然对数，得到塔顶参数乘 ln 2 加 ln(ln 2)。更高固定阶也只有有界的换底误差。",
+      "clause": "tower-height-and-logarithm",
+      "conclusion": "r−1 次底二对数精确消去该塔的指数层。自然对数的同次数迭代给出底二迭代值乘 ln 2 加有界误差。",
+      "definitions": "第 140 页的 r 个因子由 r−1 个底数二与塔顶参数组成。三均匀特例的内层是二的 c_3 b 次方，外层以二为底、以内层值为指数，明确显示两层指数。",
+      "dependencies": "原刊 16.3 的指数结合约定配合第 140 页三均匀特例确认层数。换底用 ln x=(ln 2) log₂ x 和逐次取对数。",
+      "hypotheses": "经典对数换底和单调性用于正的输入及中间值。由 R_r(n)≥n，可以同时让固定次数的迭代对数为正。",
+      "nonvacuity": "每个固定 r 的对数层数有限，R_r(n) 至少为 n，因此有足够大的 n 使逐层消指数和范数去绝对值都有效。",
+      "quantifiers": "对每个固定 r≥3，取恰好 r−1 次对数。换底误差的控制对足够大的实数输入成立，随后用于 n 的最终范围。",
+      "scope_and_credit": "Erdős、Hajnal 和 Rado 的原文使用底二幂塔。请求收录现代迭代对数出处，归一化的数学对应可从本地原刊直接推导。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三均匀猜想的两层指数是一般式的首例。16.4 给出的指数为 c b² 的单层下界和后文 r−1 因子的下界都是历史上的部分结果。",
+      "clause": "conjectural-lower-bound",
+      "conclusion": "式（1）的下界给出 a_r n ≤ 迭代自然对数值。IsTheta 中用迭代对数的范数控制 n 的范数的方向表达此下界。",
+      "definitions": "式（1）的 g(b,r) 是 R_r(n)，b=n。其右侧为以 c_r n 作塔顶参数且含 r−1 层底二指数的幂塔。",
+      "dependencies": "原刊印刷第 140 页 16.4 后的猜想及式（1）给出来源。相同对数次数、换底与最终正性建立和 Lean 反向范数比较的联系。",
+      "hypotheses": "两种颜色的目标大小相同。取足够大的 n，让所有迭代对数为正，并吸收固定阶换底产生的有界误差。",
+      "nonvacuity": "正的 a_r 使所需下界随 n 至少线性增长。n 尾部无界，单靠 R_r(n)≥n 只保证对数可用，达不到所要求的增长率。",
+      "quantifiers": "对每个固定 r≥3 要求一个正 c_r，独立于 b。现代渐近表述要求一个正 a_r 和阈值，使下界对其后的所有 n 成立。",
+      "scope_and_credit": "该下界是 Erdős、Hajnal 和 Rado 1965 年提出的猜想。评审确认冻结命题保留其所有固定 r≥3 的渐近要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r=3 时上界为两层底二指数，单就高度与猜想下界相同。各 r 的塔顶上界常数允许各自取值。",
+      "clause": "known-upper-bound",
+      "conclusion": "对该已知塔界取 r−1 次对数得到迭代自然对数值 ≤ b_r n。这在 IsTheta 中体现为迭代量受 n 的范数控制。",
+      "definitions": "页首上界是以 k_r n 为参数的底二幂塔，r 个因子给出 r−1 层指数。该塔的输入就是对角目标大小 n 的线性函数。",
+      "dependencies": "原刊 16.3 和第 140 页页首给出上界，参考文献 [3] 给出被引用结果的作者及年份。对数换底和阈值吸收固定误差。",
+      "hypotheses": "在 16.3 的有限对角范围内取固定的 r 和足够大的 b=n。加大渐近阈值后，逐次对数均可用且保持不等号方向。",
+      "nonvacuity": "有限 Ramsey 定理使 R_r(n) 有定义，已知估计进一步控制它的增长。上界适用的 n 尾部可以任意向后延伸。",
+      "quantifiers": "原刊页首的正实数 k_r 只依赖 r。固定 r 后，上界用于足够大的 n，冻结稿可用同一个最终阈值同时涵盖上下界。",
+      "scope_and_credit": "1965 年论文把该上界归于 Erdős 和 Rado 1952 年的工作。冻结稿把它作为合写双边 Theta 的已知一侧。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1159656759b05c9e68b20a638d01c0a7254b4299ac401a865ffdab3b6c269199",
+  "repository": "lean4human/L4H-20261215-102619-B42A-DiagonalHypergraphRamseyNumbersHaveSharpTowerGrowth",
+  "reviewer_operation": "site-review-w8lB1G0iV7wdgrWmT1yeUlKCclzHd47XYaoexI3EUzQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊文本第 3.1 节定义普通分划关系。第 16 节开头经有限 Ramsey 定理取最小环境大小，并令 g(b,r)=f(b,b,r)。文本 2395–2399 行把上界归于 Erdős 和 Rado 的 [3]，5229–5230 行列出其 1952 年书目信息。第 140 页页图的页首上界与 16.4 后的式（1）均明确标为 r 个因子。紧接 16.4 的三均匀猜想写成两层以二为底的指数，从而确定其中 r−1 个二和一个塔顶参数的计数。16.4 已知的三均匀下界 2 的 c b² 次方和该页后段所列 r−1 因子的下界是原文报告的部分结果。纸面公式以页图为准。对数换底的误差可以逐层控制。设 L 是自然对数，B 是底二对数，d=ln 2。L(x)=d B(x)。若 L 的 j 次迭代为 d 乘 B 的 j 次迭代加有界误差，取下一次 L 后，得到 d 乘 B 的 j+1 次迭代，加 ln d 和趋于零的误差。各迭代量在固定 j、x 趋于无穷时趋于无穷。故两边的线性系数仍可取正。在 Lean 中 IsTheta 由两个最终范数比较组成，足够大的 n 使两个函数为正。正的比较常数可取倒数写成冻结稿的线性下界系数。反过来，由两边的线性界恢复底二迭代对数的两边界，再经单调的指数迭代恢复原刊同高塔界的渐近形式。原刊、冻结稿和 Lean 因此支持同一个渐近命题。",
+  "source_digest": "0a58c2569f2b037ab147df4f05dec8f7ebcac90d9540bd950fd2fb2eefb7d2d4",
+  "target_id": "proposition"
+}

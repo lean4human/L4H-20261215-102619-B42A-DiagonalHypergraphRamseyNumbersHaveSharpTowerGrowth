@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $r\\ge 3$. The variable $n$ tends to infinity through the natural numbers. The coloring has two colors, and both colors have the same target size $n$.",
+      "id": "uniformity-and-domain",
+      "lean_fragment": "∀ r : ℕ, 3 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R_r(n)$ be the least integer $m$ such that every coloring of the $r$-element subsets of an $m$-element set with two colors contains an $n$-element subset whose $r$-element subsets all have the same color.",
+      "id": "diagonal-ramsey-minimum",
+      "lean_fragment": "  let ramsey : ℕ → ℕ := fun n =>\n    sInf {m : ℕ | ∀ color : Finset (Fin m) → Bool,\n      ∃ vertices : Finset (Fin m), vertices.card = n ∧\n        ∃ c : Bool, ∀ edge : Finset (Fin m),\n          edge ⊆ vertices → edge.card = r → color edge = c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\log^{\\circ(r-1)} R_r(n)=\\Theta_r(n)\\qquad(n\\to\\infty).$$\nHere $\\log^{\\circ k}$ is the $k$-fold iterate of the natural logarithm.",
+      "id": "tower-height-and-logarithm",
+      "lean_fragment": "  Asymptotics.IsTheta (Filter.atTop : Filter ℕ)\n    (fun n : ℕ => Function.iterate Real.log (r - 1) (ramsey n : ℝ))\n    (fun n : ℕ => (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\log^{\\circ k}$ is the $k$-fold iterate of the natural logarithm. Equivalently, for each $r$ there exist real constants $a_r,b_r>0$ and a threshold $N_r\\in\\mathbb{N}$ such that\n$$a_r n\\le \\log^{\\circ(r-1)} R_r(n)\\le b_r n\\quad\\text{for every integer }n\\ge N_r.$$",
+      "id": "conjectural-lower-bound",
+      "lean_fragment": "  Asymptotics.IsTheta (Filter.atTop : Filter ℕ)\n    (fun n : ℕ => Function.iterate Real.log (r - 1) (ramsey n : ℝ))\n    (fun n : ℕ => (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_r n\\le \\log^{\\circ(r-1)} R_r(n)\\le b_r n\\quad\\text{for every integer }n\\ge N_r.$$",
+      "id": "known-upper-bound",
+      "lean_fragment": "  Asymptotics.IsTheta (Filter.atTop : Filter ℕ)\n    (fun n : ℕ => Function.iterate Real.log (r - 1) (ramsey n : ℝ))\n    (fun n : ℕ => (n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8bdc5ad7ece23e13c86039828739df7269b4a3d4",
+  "reading": {
+    "en": {
+      "contribution": "The modern statement combines the conjectured lower bound with the established upper bound. Taking one logarithm per exponential layer expresses both bounds as linear growth in the desired size of the monochromatic set.",
+      "credit": "Erdős, Hajnal and Rado proposed the lower bound in 1965. Their paper credits Erdős and Rado’s 1952 work for the upper bound of the same tower height.",
+      "motivation": "The finite Ramsey theorem guarantees monochromatic sets as the ambient set grows. The conjecture asks how far that ambient size must grow for each fixed edge size.",
+      "statement": "Let $R_r(n)$ be the least integer $m$ such that every coloring of the $r$-element subsets of an $m$-element set with two colors contains an $n$-element subset whose $r$-element subsets all have the same color. Prove that\n$$\\log^{\\circ(r-1)} R_r(n)=\\Theta_r(n)\\qquad(n\\to\\infty).$$\nHere $\\log^{\\circ k}$ is the $k$-fold iterate of the natural logarithm. Equivalently, for each $r$ there exist real constants $a_r,b_r>0$ and a threshold $N_r\\in\\mathbb{N}$ such that\n$$a_r n\\le \\log^{\\circ(r-1)} R_r(n)\\le b_r n\\quad\\text{for every integer }n\\ge N_r.$$",
+      "title": "Erdős–Hajnal–Rado conjecture on the tower growth of diagonal hypergraph Ramsey numbers"
+    },
+    "zh": {
+      "contribution": "现代题面把猜想下界与已知上界合在一起。每一层指数取一次对数后，两侧都以目标同色子集的大小为线性尺度。",
+      "credit": "Erdős、Hajnal 和 Rado 在 1965 年提出下界猜想。该文将同一塔高的已知上界归于 Erdős 和 Rado 1952 年的工作。",
+      "motivation": "有限 Ramsey 定理保证环境集合足够大时必有同色子集。此题追问固定每条超边的大小后，环境集合需要随目标同色子集的大小增长多快。",
+      "statement": "设 $R_r(n)$ 为具有下列性质的最小整数 $m$。把一个 $m$ 元集合的所有 $r$ 元子集任意染成两种颜色，总能找到一个 $n$ 元子集，使它的所有 $r$ 元子集同色。证明\n$$\\log^{\\circ(r-1)} R_r(n)=\\Theta_r(n)\\qquad(n\\to\\infty).$$\n这里 $\\log^{\\circ k}$ 表示自然对数的 $k$ 次迭代。等价地，对每个 $r$ 都存在实常数 $a_r,b_r>0$ 和阈值 $N_r\\in\\mathbb{N}$，使得\n$$a_r n\\le \\log^{\\circ(r-1)} R_r(n)\\le b_r n\\quad\\text{对每个整数 }n\\ge N_r\\text{ 成立。}$$",
+      "title": "Erdős–Hajnal–Rado 对角超图 Ramsey 数的幂塔增长猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-102619-B42A-DiagonalHypergraphRamseyNumbersHaveSharpTowerGrowth",
+  "review_scope": {
+    "boundary_cases": "r=3 时有两层指数，冻结题面从此阶开始。n≤r 时 R_r(n)=n，空边情形和唯一边情形均由定义覆盖。最终阈值可使 r−1 次对数的每个中间值为正。",
+    "correspondence": {
+      "conclusion": "下界为 E_{r−1}(c_r n) ≤ R_r(n)，上界为 R_r(n) ≤ E_{r−1}(k_r n)。取 r−1 次对数给出冻结稿及 Lean 所需的两个最终线性比较。",
+      "correspondence": "对 R_r(n) 取 r−1 次以二为底的对数可精确去掉指数层。固定迭代次数，改用自然对数相当于乘以 ln 2 并加上有界误差。正的线性系数与最终阈值可吸收该变化。",
+      "definitions": "令 E_k(x) 为从 x 起连续施加 k 次二的实指数所得的值。印刷第 140 页的 r 个因子包含参数在内，因此两处塔都为 E_{r−1}。原文 g(b,r) 对应题面 R_r(n)，其中 b 等于 n。",
+      "hypotheses": "固定自然数 r 至少为三，两种颜色共用同一个自然数目标 n。对每个 r，两个正常数及最终阈值可以依赖 r。关于 n 的结论在该阈值以后成立。",
+      "reviewer": "site-review-w8lB1G0iV7wdgrWmT1yeUlKCclzHd47XYaoexI3EUzQ",
+      "scope": "评审覆盖本地原刊转录、页图、提交引文和两个冻结文件。原刊的参考文献 [3] 确认其对 1952 年文章的归属。Bloom 和 Formal Conjectures 的出处定位取自请求引文。双边表述的数学对应依据本地原刊推导，Lean 部分采用静态语义审查，中英公式均通过 KaTeX 0.19.1 严格渲染。",
+      "source_statement": "EHR65.txt 第 16 节定义 g(b,r)，16.3 写明指数结合方式并引用文献 [3]。EHR65-p140.png 页首给出简化上界，16.4 后的三均匀特例和式（1）给出猜想下界。"
+    },
+    "dependencies": "原文 3.1 和第 16 节提供分划关系与有限最小值。16.3 和第 140 页提供已知上界。数学对应使用有限 Ramsey 定理、对数单调性、换底及自然数 atTop 上的范数比较。",
+    "domains": "底集用有限类型 Fin m 表示，顶点集和边用 Finset 表示，颜色为 Bool，大小 n、m、r 为自然数。Ramsey 数转成实数后取迭代自然对数。",
+    "nonvacuity": "有限 Ramsey 定理保证取下确界的自然数集合非空。任何合格 m 至少为 n，因此 R_r(n) 随 n 趋于无穷。每个固定 r 都有非空且无界的 n 尾部。",
+    "preparer": "site-publication-8bdc5ad7ece23e13c86039828739df7269b4a3d4",
+    "reviewer": "site-review-w8lB1G0iV7wdgrWmT1yeUlKCclzHd47XYaoexI3EUzQ",
+    "source_sha256": "0a58c2569f2b037ab147df4f05dec8f7ebcac90d9540bd950fd2fb2eefb7d2d4",
+    "target_digest": "40c8b87dba5ea55f2d638baa34921aa8259d2fb91c219da3179ab25865db222c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Hajnal",
+      "Richard Rado"
+    ],
+    "locator": "Section 16, printed page 140, the conjecture following 16.4 and its generalization in equation (1). The tower notation and known upper estimate appear in 16.3 on printed page 139 and at the top of page 140.",
+    "path": "README.md",
+    "prior_credit": "Erdős, Hajnal and Rado state the lower-bound conjecture in 1965. Their 16.3 credits Erdős and Rado (1952) for the matching-height upper estimate. The modern iterated-logarithm statement appears in Bloom’s index and the referenced Formal Conjectures declaration.",
+    "revision": "8bdc5ad7ece23e13c86039828739df7269b4a3d4",
+    "sha256": "0a58c2569f2b037ab147df4f05dec8f7ebcac90d9540bd950fd2fb2eefb7d2d4"
+  },
+  "source_digest": "0a58c2569f2b037ab147df4f05dec8f7ebcac90d9540bd950fd2fb2eefb7d2d4",
+  "sources": {
+    "README.md": {
+      "sha256": "0a58c2569f2b037ab147df4f05dec8f7ebcac90d9540bd950fd2fb2eefb7d2d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ r : ℕ, 3 ≤ r →\n  let ramsey : ℕ → ℕ := fun n =>\n    sInf {m : ℕ | ∀ color : Finset (Fin m) → Bool,\n      ∃ vertices : Finset (Fin m), vertices.card = n ∧\n        ∃ c : Bool, ∀ edge : Finset (Fin m),\n          edge ⊆ vertices → edge.card = r → color edge = c}\n  Asymptotics.IsTheta (Filter.atTop : Filter ℕ)\n    (fun n : ℕ => Function.iterate Real.log (r - 1) (ramsey n : ℝ))\n    (fun n : ℕ => (n : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "40c8b87dba5ea55f2d638baa34921aa8259d2fb91c219da3179ab25865db222c"
+  },
+  "target_id": "proposition"
+}
